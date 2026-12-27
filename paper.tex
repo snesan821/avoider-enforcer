@@ -1,0 +1,286 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,hmargin=27mm,vmargin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdfauthor={Sri Nesan},pdftitle={Four edges at every vertex suffice for Enforcer}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\gr}{\mathcal H}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.055}
+\raggedbottom
+\title{Four edges at every vertex suffice for Enforcer}
+\author{Sri Nesan}
+\date{27 December 2026}
+\begin{document}
+\vspace*{-4em}
+{\let\newpage\relax\maketitle}
+\vspace{-1.3em}
+\begin{abstract}
+Avoider and Enforcer take turns picking vertices of a hypergraph. Avoider loses if she takes all vertices of an edge. On a finite nonempty board, suppose each edge has at most three vertices and any two edges meet in at most one vertex. We prove that if each vertex belongs to at least four edges, Enforcer wins when he has the last move. This settles Conjecture~36 of Galliot, Gledel and Parreau. Their example shows that four is best possible. The proof uses a weighted count and a parity argument. It requires no enumeration of boards.
+\end{abstract}
+
+\section{The game and the result}
+
+A \emph{hypergraph} is a set of vertices together with a set of subsets of it, the \emph{edges}. Two players, Avoider and Enforcer, take turns, and each move claims one free vertex. Enforcer wins if in the end Avoider owns all vertices of some edge, and otherwise Avoider wins. Play continues until all vertices are taken, though an edge filled by Avoider settles the outcome at once. An empty edge therefore gives Enforcer a win. The player who moves last starts on a board of odd order and plays second on a board of even order.
+
+\begin{theorem}\label{main}
+Let $\gr$ be a finite hypergraph with at least one vertex, with edges forming a set of subsets of the vertices. Suppose every edge has size at most three, any two distinct edges share at most one vertex, and each vertex belongs to at least four edges. Then Enforcer wins as last player. The bound fails at three, even if all edges have size three.
+\end{theorem}
+
+The first two edge conditions say that $\gr$ has rank at most three and is linear. Galliot, Gledel and Parreau conjecture that some constant minimum degree $d$ suffices \cite[Conjecture~36, p.~25]{ggp}. They write “This conjecture is true for $d=4$ when $H$ has a cut-vertex $x$.” They also note that “the conjecture is not true for $d=3$” and give Figure~9 on the same page. Both statements appear on p.~21 of the preprint \cite{pre}. We remove the cut-vertex assumption. By \cite[Theorem~2, p.~5]{ggp} Enforcer then also wins when Avoider has the last move. We know of no earlier proof of the conjecture, but we have compared our result only with the cited paper.
+
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(326,66)
+\linethickness{0.7pt}
+\put(16,22){\line(1,0){144}}
+\put(52,22){\line(0,1){26}}
+\put(124,22){\line(0,1){26}}
+\put(16,22){\makebox(0,0){$\bullet$}}\put(88,22){\makebox(0,0){$\bullet$}}\put(160,22){\makebox(0,0){$\bullet$}}
+\put(52,48){\makebox(0,0){$\bullet$}}\put(124,48){\makebox(0,0){$\bullet$}}
+\put(16,9){\makebox(0,0){$a$}}\put(88,9){\makebox(0,0){$b$}}\put(160,9){\makebox(0,0){$c$}}
+\put(52,60){\makebox(0,0){$y$}}\put(124,60){\makebox(0,0){$x$}}
+\put(198,22){\makebox(0,0){$\longrightarrow$}}
+\put(198,34){\makebox(0,0){\small $y$, then $x$}}
+\put(240,22){\makebox(0,0){$\bullet$}}\put(276,22){\makebox(0,0){$\bullet$}}\put(312,22){\makebox(0,0){$\bullet$}}
+\put(276,22){\line(1,0){36}}
+\put(240,9){\makebox(0,0){$a$}}\put(276,9){\makebox(0,0){$b$}}\put(312,9){\makebox(0,0){$c$}}
+\end{picture}
+
+\small\parbox{0.92\linewidth}{\textbf{Figure 1.} Dots are vertices. Each T shape joins the three vertices of one triple. Enforcer takes $y$, killing $\{a,b,y\}$. Avoider takes $x$, leaving $\{b,c\}$ as the target of $\{b,c,x\}$. If she later takes both $b$ and $c$, she loses.}
+\end{center}
+
+The last move gives Enforcer a difficulty. If Avoider needs only one more vertex to fill an edge, he may have to take that vertex himself. We count what remains after setting it aside. In a hypothetical losing position, a cheap Enforcer move can force a particular reply. The forced pairs leave an odd number of exceptional vertices, and the count leaves room for just three.
+
+\section{Counting what remains}
+
+Keep an edge until Enforcer takes a vertex in it. Its \emph{target} is its set of free vertices. An empty target wins at once for Enforcer, so we can stop there. We count targets by their original edges. Linearity ensures that targets of size at least two cannot coincide. Two free vertices are neighbours if a live target contains both. We say they meet in this case and miss one another otherwise. Write $xy$ for the pair $\{x,y\}$.
+
+Let $n$ be the number of free vertices. Give triples, pairs and singletons weights $1,2,4$, respectively. Write $W$ for the total weight, $q=W-n$ for the excess and $w(v)$ for the weight through $v$, called its cost. The \emph{gap} at $v$ is $q-w(v)$. Until the first singleton, let $t,p$ count triples and pairs, let $d(v)$ count targets through $v$, and let $b(v)$ count just the pairs through it. Then
+\begin{align}
+ W&=t+2p,\qquad w(v)=d(v)+b(v),\qquad \sum_v b(v)=2p,\notag\\
+ 3W&=\sum_v d(v)+4p=\sum_v\bigl(w(v)+b(v)\bigr),\label{count}\\
+ \#\{\text{neighbours of }v\}&=2d(v)-b(v)\le n-1.\label{fan}
+\end{align}
+Indeed the triples through $v$ each supply two neighbours, and the pairs supply one each. All these neighbours are distinct.
+
+Write $a(u,v)$ for the weight of the target through two different vertices $u,v$, or zero if none. In a round Enforcer takes $y$ and then Avoider takes $x$. Use primes for the resulting position. Starting with pairs and triples, we have
+\begin{equation}\label{gain}
+ g=q'-q=2+w(x)-w(y)-a(x,y).
+\end{equation}
+Enforcer removes weight $w(y)$. Each surviving target through $x$ doubles in weight. At any remaining vertex $z$ at most one target doubles, so
+\begin{equation}\label{rise}
+ w'(z)+a(z,y)\le
+ \begin{cases}
+ w(z)+2 & \text{if a singleton appears at }z,\\
+ w(z)+1 & \text{otherwise.}
+ \end{cases}
+\end{equation}
+If Avoider opens alone, $q$ rises by $1+w(x)$.
+
+\begin{lemma}\label{last}
+When Avoider moves last, Enforcer wins if $W>n$. He also wins if $W=n$ and some free vertex has degree at least two.
+\end{lemma}
+\begin{proof}
+Once a singleton appears, Enforcer leaves it for Avoider. He can, since an even number of vertices is free on each of his turns. Before that, for the strict inequality, he always takes a cheapest vertex. By \eqref{gain} the excess cannot decrease, and an opening move by Avoider raises it. Exhaustion without a completed edge would give $W=n=0$.
+
+At equality an opening move by Avoider suffices. If Enforcer starts, some vertex is on no pair. Otherwise $d(v)+2b(v)\ge3$ everywhere, strictly at the vertex of degree at least two, contradicting \eqref{count}. He takes a cheapest vertex among those on no pair. A reply on a pair creates a singleton. Any other reply gives $g\ge1$.
+\end{proof}
+
+\paragraph{Reserving a singleton.}
+When Enforcer moves last and $\{z\}$ is a target, he can reserve $z$ for his last turn and ignore all targets through it. Avoider now moves last on the other $n-1$ vertices. Taking $z$ early loses for her. This is the direction of \cite[Proposition~4, p.~7]{ggp} we need. Thus two distinct singletons suffice, as does one with $q\ge w(z)$, since $W-w(z)\ge n$.
+
+\section{The middle of the game}
+
+\begin{lemma}\label{middle}
+Suppose $n$ is odd, only pairs and triples remain, $q\ge6$, and $w(v)\le q$ for all $v$. At each vertex of cost $q$, suppose also that its degree is at least four and it meets every other vertex. Then Enforcer wins moving last.
+\end{lemma}
+
+\begin{proof}
+Induct on $n$. In a counterexample, $W>0$ gives a target, so $n\ge3$. For every move $y$ there is a \emph{bad reply} $x$, one after which Enforcer cannot win. For all remaining $z$ we have
+\begin{equation}\label{offset}
+ w(z)+1\le q+a(z,y).
+\end{equation}
+If $g\ge1$, \eqref{rise} and \eqref{offset} give a nonnegative gap at a new singleton and a positive gap everywhere else. Reservation or induction wins. We record three consequences for bad replies.
+
+\paragraph{1. A reply costing at least as much as the move.}
+Suppose $w(x)\ge w(y)$. By \eqref{gain} we must have $g=0$, so $w(x)=w(y)$ and $xy$ is a pair. Moreover, some remaining $z$ satisfies
+\begin{equation}\label{witness}
+ w(z)+1=q+a(z,y).
+\end{equation}
+Indeed, if there is a singleton at $z$, its new cost must exceed $q$. If there is no singleton, some new cost must be at least $q$ by induction. In each case \eqref{rise} forces equality in \eqref{offset} and a surviving target through $x,z$ must have doubled. Thus $x$ has another target besides $xy$, giving $w(x)\ge3$.
+
+\paragraph{2. A reply with another mate.}
+Call $z$ a mate of $x$ if $xz$ is a pair and $w(z)=w(x)$. Suppose $w(y)<q$ and $x$ has a mate $z\ne y$. This makes a singleton at $z$. Its new gap satisfies
+\[
+ q'-w'(z)\ \ge\ q-w(y)-a(x,y)+a(z,y)\ \ge\ -1.
+\]
+For a bad reply it must be $-1$. Hence $w(y)=q-1$, $xy$ is a pair and $z$ misses $y$. Reserving $z$ now leaves weight exactly equal to the number of remaining vertices. By Lemma~\ref{last} all their degrees there are at most one. Only deletion at $y$ and reservation at $z$ can lower a degree, each by at most one. Therefore
+\begin{equation}\label{tight}
+ d(v)\le3\qquad(v\notin\{x,y,z\}).
+\end{equation}
+
+\paragraph{3. Forced pairs.}
+Call a vertex low if its cost is at most $q-2$. If some vertex has cost $q$, include cost $q-1$ among the low costs too. For a low move $y$ and a bad reply $x$ of cost at most $w(y)$, case 2 is impossible. In the only doubtful case $w(y)=q-1$, a vertex of cost $q$ would be outside $\{x,y,z\}$ and would contradict \eqref{tight}.
+
+Induct up through the low costs. A cheaper bad reply $x$ would already have a mate by this induction, necessarily different from $y$. Case 2 excludes it. Hence case 1 applies to every bad reply to a low move. Each low $y$ therefore has a mate $x$ given by a bad reply, and $x$ has no other mate by case 2. Now play $x$. Its bad reply must be $y$, so $y$ too has no other mate. The low vertices split into disjoint pairs of equal cost.
+
+\paragraph{Parity.}
+If any vertices have cost $q$, all the others are low. The number of vertices of cost $q$ is then odd. Summing costs modulo two gives
+\[
+ q\equiv\sum_v w(v)=3(n+q)-2p\equiv 1+q\pmod 2,
+\]
+a contradiction. Thus all costs are below $q$. Call the vertices of cost $q-1$ \emph{critical}. The others are low, so the number of critical vertices is odd. By \eqref{witness}, whenever case 1 applies there is a critical vertex different from both picks that misses $y$.
+
+There are at least two critical vertices. Play a critical $y$. If the bad reply $x$ costs as much, it is critical. If it costs less, $x$ is low and has a mate, so $xy$ is a pair by case 2. Playing $x$ instead gives, by case 1, a critical vertex missing $x$. This cannot be $y$.
+
+\paragraph{Counting the critical vertices.}
+Every vertex lies on a pair and costs at least three. For low vertices this follows from case 1. For a critical move a cheaper reply has a mate, so case 2 again gives a pair. Put $e(v)=w(v)+b(v)-4$. Thus
+\begin{equation}\label{budget}
+ e(v)\ge0,\qquad \sum_v e(v)=3q-n.
+\end{equation}
+A critical vertex contributes at least $q-4$, and at least $q-3$ if $n\le7$, since \eqref{fan} gives $2(q-1)-3b(v)\le n-1$. If there were at least five critical vertices, their contributions alone would give $n+2q\le20$ for $n\ge9$, or $n+2q\le15$ for $5\le n\le7$. Both are impossible. Thus there are exactly three.
+
+\paragraph{A critical move cannot have a cheaper bad reply.}
+Suppose it does. Write $y$ for the move, $x$ for the reply and $z$ for the mate of $x$. Case 2 applies. The two other critical vertices have degree at most three by \eqref{tight}, so each contributes at least $2q-9$ to \eqref{budget}. The reply $x$ lies on two pairs, so costs at least four and contributes at least two. Its mate contributes at least one. Including $y$ gives
+\[
+ 3q-n\ \ge\ 2(2q-9)+2+1+(q-1+b(y)-4),
+ \qquad n+2q+b(y)\le20.
+\]
+Since $b(y)\ge1$, this leaves $n\le7$. The five vertices just counted are distinct, so $n$ is five or seven. Also $y$ misses $z$, so $2(q-1)-3b(y)\le n-2$. For $n=7$ this needs $b(y)\ge2$, too many for the bound above. For $n=5$ it needs $b(y)\ge3$. The bound then forces $q=6$ and $b(y)=3$, so $y$ costs at least six, but its cost is $q-1=5$.
+
+\paragraph{The last three.}
+Every critical move now has a critical mate by case 1, and misses the third critical vertex. Thus each of the three has exactly one neighbour among the three. This is impossible, since the sum of the three degrees in their neighbour graph would be odd.
+\end{proof}
+
+The proof gives a way to find a move. Try each vertex in turn. For every reply, check whether it gives a singleton with nonnegative gap, or a position with excess at least six and all gaps positive. In the proof we used only these tests and the degree test of Lemma~\ref{last} after reserving a singleton of gap $-1$. If all moves failed these tests, the same argument would give the impossible graph on three vertices.
+
+The condition $q\ge6$ cannot be weakened to $q\ge5$. On a cycle of five pairs we have $q=5$ and every cost is four. After Enforcer's first move a path of four vertices is left. Avoider takes one end, Enforcer must take its neighbour, and Avoider wins.
+
+\section{One round before the induction}
+
+Let $u(v)=n-1-2d(v)+b(v)$ count the other vertices that $v$ misses. The equality case in Lemma~\ref{middle} is useful here. If $z$ misses only $y$, taking $y$ costs nothing at $z$. Should a triple through $z$ then shrink to a pair, $z$ still meets everyone left.
+
+\begin{lemma}\label{bridge}
+Suppose $n\ge7$ is odd, all targets are pairs or triples, and every degree is at least three. Suppose $q\ge5$, all costs are at most $q$, and every vertex $z$ of cost $q$ satisfies
+\[
+ u(z)\le1,\qquad p-b(z)\ge2.
+\]
+Then Enforcer wins moving last.
+\end{lemma}
+\begin{proof}
+Any vertex of cost $q$ has degree at least four. Indeed $3d(z)=n-1-u(z)+w(z)\ge10$.
+
+\paragraph{Choosing a cheapest move.}
+Take a vertex $y$ of cost three if one exists. It is on no pair. Otherwise all costs are at least four. If there is a vertex $v$ of cost $q$, temporarily remove it and all targets through it. The weight left is $n$ on $n-1$ vertices with at least two pairs. By \eqref{count} the sum of costs left is at most $3n-4<3(n-1)$. Some vertex $y$ now costs at most two. Its original cost was at least four and it lost at most two, so it cost four and $yv$ was a pair. This was the only pair through $y$, since $d(y)\ge3$. Take $y$ on the original board.
+
+If there is no vertex of cost $q$ and $q\ge6$, apply Lemma~\ref{middle} directly. The remaining case has $q=5$ and all costs four. Each vertex is on at most one pair, so some $y$ is on none by oddness. Take it.
+
+\paragraph{Checking every reply.}
+In each case where a move was needed, $g\ge1$ by \eqref{gain}. Indeed the only possible pair through $y$ leads to a more expensive vertex. In the absence of singletons, \eqref{rise} gives $w'(z)\le q'$ everywhere. Equality requires $g=1$, $w(z)=q$, $a(z,y)=0$ and $w'(z)=w(z)+1$. Thus $z$ keeps its degree, at least four, and $b(z)$ rises by one. Its new number of missed vertices is $u(z)-1=0$. Lemma~\ref{middle} applies.
+
+A singleton at $z$ wins by reservation unless $g=1$, $w(z)=q$ and $a(z,y)=0$. The singleton comes from a surviving pair through $x$, so after deletion at $y$ the cost of $x$ is at least $d(x)-1+1\ge3$. By \eqref{gain} we need $w(y)=4$ and this remaining cost must be three. Thus $d(x)=3$. Since $z$ has cost $q$, our choice gave $y$ a pair with a vertex $v$ of cost $q$ and degree at least four. This $v$ differs from $x$ by degree and from $z$ because $z$ misses $y$. After deletion at $y$ and reservation of $z$, it still has degree at least two. The gap at $z$ was at worst $-1$ after the round, so Lemma~\ref{last} wins even at equality.
+\end{proof}
+
+\paragraph{The seven-vertex case with smaller excess.}
+If $n=7$, $q=4$, the minimum degree is three or more and there are three disjoint pairs and no other pairs, \eqref{fan} gives degree three everywhere. Take the unpaired vertex of cost three. Every reply costs four, gives $g\ge2$ and creates a singleton of new cost at most six. Reservation wins.
+
+\section{The opening}
+
+We prove the upper bound in Theorem~\ref{main}. An empty edge wins immediately. If there is a singleton, reserve its vertex. At least one other vertex exists by the degree assumption. Linearity leaves degree at least three on the rest. Even allowing smaller targets, each target contributes at most three incidences per unit weight. Thus the weight left is at least the order left, and Lemma~\ref{last} applies.
+
+Assume now that we start with pairs and triples only. By \eqref{count} and \eqref{fan},
+\begin{align}
+ 3q&=n+4p+\sum_v(d(v)-4),\label{first}\\
+ 3(q-w(z))&=-3+u(z)+4(p-b(z))+\sum_{v\ne z}(d(v)-4).\label{gap}
+\end{align}
+In particular every gap is at least $-1$, with equality only at a vertex meeting everyone. The minimum degree and linearity imply $n\ge5$.
+
+On even boards Avoider opens. The excess rises by at least five and each remaining cost by at most two. Thus a singleton wins by reservation, and otherwise Lemma~\ref{middle} applies. On odd boards with $n\le7$, \eqref{fan} gives $b(v)\ge9-n$. Even after removing $z$, each other vertex is still on at least $8-n$ pairs. Hence $2(p-b(z))\ge(n-1)(8-n)\ge6$. By \eqref{gap} every gap is at least three, so $q\ge7$ and Lemma~\ref{middle} applies again.
+
+\subsection*{A test for the first move on odd boards of order at least nine}
+
+Our aim is to reach Lemma~\ref{bridge}. The first move may cost one unit more than the minimum degree, provided its deletion offsets that extra unit at the vertices where the gap is small. Take $y$ of cost $4+i$, where $i=0$ or $1$, using $i=1$ only if $q\ge6$. For each $z\ne y$ put $a=a(z,y)$ and let $m$ be one if $z$ meets $y$, zero otherwise. It suffices to satisfy both of the following conditions.
+\begin{align}
+ w(z)+i&\le q+a,\label{test}\\
+ \text{in case of equality,}\qquad
+ u(z)+3m&\le 2+a\quad\text{and}\quad i+m\le a.\label{tie}
+\end{align}
+
+To see this, every reply $x$ still has degree at least three after deletion at $y$, so $g\ge1-i$. If a singleton appears, a surviving pair gives $g\ge2-i$. Equations \eqref{rise} and \eqref{test} then make its gap nonnegative.
+
+Otherwise all remaining degrees are at least three and $w'(z)\le q'$ by \eqref{rise} and \eqref{test}. Equality requires equality in \eqref{test}. Since $d'(z)=d(z)-m$,
+\[
+ b'(z)\le b(z)+1-a+m,\qquad u'(z)\le u(z)-1-a+3m.
+\]
+At most $i$ pairs were deleted and at least three were created, since all surviving targets through $x$ were triples. Thus $p'\ge p+3-i$. At equality, \eqref{tie} yields $u'(z)\le1$ and $p'-b'(z)\ge2$. This is Lemma~\ref{bridge} if $q'\ge5$.
+
+By \eqref{first} the only smaller possibility has $i=0$, $q=3$, $n=9$, $p=0$, $q'=4$. All the new pairs come from triples through $x$. They are disjoint by linearity and there are at least three on seven vertices. The last paragraph of Section~4 applies.
+
+\subsection*{Finding a move that passes the test}
+
+First consider any $z$ with $w(z)\ge q$. By \eqref{gap}, every pair contains $z$, since one pair away from $z$ would already make the right side positive. Moreover,
+\begin{equation}\label{few}
+ u(z)+\sum_{v\ne z}(d(v)-4)\le3.
+\end{equation}
+Every other vertex lies on at most one pair. This explains the two possible opening costs. A degree-four neighbour of $z$ on a triple costs four. One paired with $z$ costs five but removes two units of weight at $z$.
+
+\paragraph{Many pairs through one vertex.}
+Suppose such a $z$ has $b(z)\ge n-4$. At least five vertices are paired to $z$ and at most three have degree above four. Choose a degree-four vertex $y$ paired to $z$. Its cost is five. We have
+\[
+ q\ge w(z)-1\ge 2b(z)-1\ge9.
+\]
+Every $v\ne z$ has $w(v)\le q-2$. Indeed if $w(z)=q$ then $q\ge10$ and \eqref{few} gives $w(v)\le7+1$. If $w(z)=q+1$ then all other degrees are four by \eqref{gap}.
+
+Set $i=1$. The test \eqref{test} is strict away from $z$. At $z$ we have $a=2$, $m=1$ and $w(z)+1\le q+2$. Equality implies $u(z)=0$ by \eqref{gap}, so \eqref{tie} holds too. This settles the case of many pairs.
+
+\paragraph{When no vertex costs four.}
+All costs are then at least five. If all are below $q$, then $q\ge6$ and Lemma~\ref{middle} applies. Otherwise take $z$ with $w(z)\ge q$. Since $p=b(z)$, summing costs and counting neighbours at $z$ gives
+\[
+ 5(n-1)+q\le 3(n+q)-2p,\qquad
+ 2q\le 2w(z)\le n-1+3p.
+\]
+Together these imply $p\ge n-4$, just handled.
+
+\paragraph{Choosing a vertex of cost four.}
+With $i=0$, any such move satisfies \eqref{test}. Indeed, only a vertex of cost $q+1$ might cause trouble and it meets everyone. Equality in \eqref{test} with $a>0$ forces $a=m=1$ and $u(z)=0$. For $a=0$, equality requires $w(z)=q$ and \eqref{tie} requires $u(z)\le2$. So we need only meet every vertex $z$ with $w(z)=q$ and $u(z)=3$.
+
+If there is no such $z$, take any cost-four vertex. Otherwise fix one. By \eqref{few} every other degree is four. Also $q\ge5$, since cost four at $z$ would give $d(z)=4$, $b(z)=0$ and $n=12$, contrary to oddness. If $z$ is the only such vertex, it has a neighbour on no pair. Indeed it has $n-4$ neighbours and we have settled $b(z)\ge n-4$. That neighbour costs four.
+
+If there is a second such vertex $v$, then $d(v)=4$ and $b(v)\le1$, forcing $q=5$ and $b(v)=1$. The only pair is $vz$, so both ends have degree four and $n=11$ by \eqref{fan} and $u(z)=3$. Each has six neighbours among the other nine vertices. Choose a common neighbour. It costs four, as do all vertices other than $v,z$. This finishes the upper bound.
+
+\section{Why three fails}
+
+For completeness we describe the example of Galliot, Gledel and Parreau \cite[Fig.~9, p.~25]{ggp} and an explicit way to play it. On the six vertices $0,\ldots,5$ take the four triples
+\[
+ \{0,2,3\},\qquad \{0,4,5\},\qquad \{1,2,4\},\qquad \{1,3,5\}.
+\]
+This is their prism. Make a second copy by adding six to each label. Add vertex $12$ and the six triples $\{i,i+6,12\}$ for $0\le i<6$. The result is linear, since the new triples share only $12$ and meet each prism in one vertex apiece. The old vertices now have degree three and the new one degree six.
+
+Within one prism Avoider can play second. Each vertex belongs to two triples and any two triples intersect once. After Enforcer's first move two triples survive. Each has two vertices outside the other. Avoider takes one of these four vertices. One pair and one triple remain as targets. After Enforcer's second move, she takes a free vertex outside the pair, which is possible since three vertices are free. With only one pick left she can complete neither target.
+
+On the whole board, Enforcer starts. Avoider replies in the same prism, keeping $12$ as a spare. If Enforcer takes the spare while a prism still has free vertices, she treats one such vertex as his move in that prism and plays her reply. The vertex she treated as taken becomes the new spare. At all times the spare is free in the real game but outside the simulated boards. Any target ignored by the simulations that is still live contains the spare. When the simulations finish, Enforcer takes the last spare. Thus Avoider wins. This proves sharpness and completes Theorem~\ref{main}.
+
+The same strategy works with a single prism and a spare vertex. Add vertex $6$ to the first prism, with the triples $\{0,1,6\}$, $\{2,5,6\}$ and $\{3,4,6\}$. This is the Fano plane. It has seven vertices, all of degree three, so it is a smaller example than Figure~9 of \cite{ggp}. No smaller one has only triples, since three triples at a vertex already need seven vertices.
+
+\section{Verification}
+
+The theorem is also proved in Lean~4 with its library Mathlib. The file \texttt{Statement.lean} in the accompanying folder contains the definitions and the two parts of Theorem~\ref{main}, called \texttt{MinimumFour} and \texttt{MinimumThreeFails}. There a win for Enforcer is a finite tree with one legal choice at each of his turns and a branch for every legal choice of Avoider. A filled edge ends a branch. The parity of the number of vertices decides who starts.
+
+The upper bound uses no search over hypergraphs. For sharpness, Lean checks the replies in a prism case by case, and the proof combines the strategies with a spare vertex. The Fano plane is included. All modules were built from source and replayed one by one with \texttt{leanchecker}. The conclusions use only the standard axioms of propositional extensionality, choice and quotient soundness.
+
+\paragraph{Who did what.}
+OpenAI's GPT-6.3 Astra found the proof and wrote the Lean proof. Anthropic's Claude Opus 5.6 checked an earlier proof that used a computer count, then read this one line by line, corrected the text and tested the steps on small boards. Sri Nesan ran the project and takes responsibility for the paper. No mathematician has refereed it yet.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{ggp} F. Galliot, V. Gledel and A. Parreau.
+The Avoider-Enforcer Game in Hypergraphs of Rank 3.
+\emph{Electronic Journal of Combinatorics} \textbf{33}(2), P2.33, 22 May 2026.
+\href{https://doi.org/10.37236/14014}{doi.org/10.37236/14014}.
+\bibitem{pre} F. Galliot, V. Gledel and A. Parreau.
+The Avoider-Enforcer game on hypergraphs of rank 3.
+\href{https://arxiv.org/abs/2503.21672v1}{arXiv:2503.21672v1}, 27 March 2025.
+\end{thebibliography}
+\end{document}
